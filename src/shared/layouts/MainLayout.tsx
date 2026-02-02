@@ -18,7 +18,7 @@ const MainLayout: React.FC = () => {
         setItems(data);
         setIsLoading(false);
       } catch {
-        alert('Ошибка при запросе данных');
+        alert('Ошибка при запросе данных...');
       }
     }
     fetchData();

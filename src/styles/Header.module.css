@@ -1,0 +1,24 @@
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+.header_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.header_logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.header_nav a {
+  margin-left: 16px;
+  text-decoration: none;
+  color: #555;
+}

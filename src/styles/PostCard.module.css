@@ -1,8 +1,17 @@
-.post_card {
+.post_card_light {
   background-color: #fff;
   padding: 16px;
   margin-bottom: 16px;
   border-radius: 6px;
+}
+
+.post_card_dark {
+  background-color: #333;
+  color: #ddd;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
 }
 
 .post_number {

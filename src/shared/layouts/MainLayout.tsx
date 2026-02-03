@@ -2,12 +2,15 @@ import style from '../../styles/MainLayout.module.css';
 import Footer from '../../widgets/LayoutFooter/Footer';
 import Header from '../../widgets/LayoutHeader/Header';
 import PostList from '../../widgets/PostList/PostList';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import type { IPost } from '../../types/data';
+import { ThemeContext } from '../lib/theme/ThemeContext';
 
 const MainLayout: React.FC = () => {
   const [items, setItems] = useState<IPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  const { theme } = useContext(ThemeContext);
 
   useEffect(() => {
     async function fetchData() {
@@ -25,7 +28,7 @@ const MainLayout: React.FC = () => {
   }, [items]);
 
   return (
-    <div className={style.main}>
+    <div className={style[`app_${theme}`]}>
       <Header />
       {isLoading ? <p>Загрузка постов...</p> : <PostList items={items} />}
       <Footer />

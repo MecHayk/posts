@@ -3,7 +3,6 @@ import ThemeSwitcher from '../../features/ui/ThemeSwitcher';
 import style from '../../styles/Header.module.css';
 import { ThemeContext } from '../../shared/lib/theme/ThemeContext';
 import Modal from '../../shared/ui/Modal';
-import AboutProjectModal from '../../shared/ui/AboutProjectModal';
 const Header = () => {
   const { theme } = useContext(ThemeContext);
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +23,15 @@ const Header = () => {
         </div>
       </header>
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <AboutProjectModal />
+        <Modal.Header>
+          <h2 className={style.modal_header}>О проекте</h2>
+        </Modal.Header>
+        <Modal.Body>
+          <p className={style.modal_body}>Этот учебный проект демонстрирует работу с React</p>
+        </Modal.Body>
+        <Modal.Footer>
+          <p className={style.modal_footer}>Стэк: Vite + React + TypeScript</p>
+        </Modal.Footer>
       </Modal>
     </>
   );

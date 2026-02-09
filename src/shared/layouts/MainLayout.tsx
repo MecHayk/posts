@@ -2,12 +2,16 @@ import style from '../../styles/MainLayout.module.css';
 import Footer from '../../widgets/LayoutFooter/Footer';
 import Header from '../../widgets/LayoutHeader/Header';
 import PostList from '../../widgets/PostList/PostList';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { memo, useContext, useEffect, useState } from 'react';
 import type { IPost } from '../../types/data';
 import { ThemeContext } from '../lib/theme/ThemeContext';
+import { withLoading } from '../lib/hoc/withLoading';
+
+const PostsWithLoading = withLoading(PostList);
 
 const MainLayout: React.FC = () => {
   const [items, setItems] = useState<IPost[]>([]);
+
   const [isLoading, setIsLoading] = useState(true);
 
   const { theme } = useContext(ThemeContext);
@@ -30,10 +34,10 @@ const MainLayout: React.FC = () => {
   return (
     <div className={style[`app_${theme}`]}>
       <Header />
-      {isLoading ? <p>Загрузка постов...</p> : <PostList items={items} />}
+      <PostsWithLoading isLoading={isLoading} items={items} />
       <Footer />
     </div>
   );
 };
 
-export default MainLayout;
+export default memo(MainLayout);

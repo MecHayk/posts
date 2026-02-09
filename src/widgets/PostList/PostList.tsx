@@ -1,16 +1,21 @@
 import style from '../../styles/PostList.module.css';
-import React from 'react';
+import React, { memo, useMemo, useState } from 'react';
 import PostCard from '../../entities/post/ui/PostCard';
 import type { IPost } from '../../types/data';
+import { filterByLength, type FilterType } from '../../features/lib/filterByLength';
+import PostLengthFilter from '../../features/ui/PostLengthFilter';
 
 interface IPostList {
   items: IPost[];
 }
 
 const PostList: React.FC<IPostList> = (props) => {
+  const [filter, setFilter] = useState<FilterType>('all');
+  const filteredPosts = useMemo(() => filterByLength(props.items, filter), [props.items, filter]);
   return (
     <div className={style.post_list}>
-      {props.items.map((item) => (
+      <PostLengthFilter value={filter} onChange={setFilter} />
+      {filteredPosts.map((item) => (
         <React.Fragment key={item.id}>
           <PostCard key={item.id} {...item} />
         </React.Fragment>
@@ -19,4 +24,4 @@ const PostList: React.FC<IPostList> = (props) => {
   );
 };
 
-export default PostList;
+export default memo(PostList);

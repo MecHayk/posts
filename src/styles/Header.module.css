@@ -1,6 +1,16 @@
-.header {
+.header_light {
   background-color: #ffffff;
   border-bottom: 1px solid #ddd;
+}
+
+.header_dark {
+  background-color: #333;
+  border-bottom: 1px solid #ddd;
+  color: #ddd;
+}
+
+.header_dark nav a {
+  color: #ddd;
 }
 
 .header_container {
@@ -21,4 +31,23 @@
   margin-left: 16px;
   text-decoration: none;
   color: #555;
+}
+
+.modal_button {
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  font-size: 15px;
+  border-bottom: 1px solid #ddd;
+  color: unset;
+}
+
+.modal_header {
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.modal_body {
+  padding-bottom: 20px;
 }

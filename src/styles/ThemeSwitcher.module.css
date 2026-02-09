@@ -1,0 +1,73 @@
+.switcher_light {
+  background: #1e1e1e;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 30px;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+.switcher_dark {
+  background: #ffffff;
+  color: #1e1e1e;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 30px;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+.switcher_light:hover {
+  transform: translateY(-1px);
+}
+
+.switcher_light:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.switcher_light:focus-visible {
+  outline: 2px solid #4c9ffe;
+  outline-offset: 3px;
+}
+
+.switcher_dark:hover {
+  transform: translateY(-1px);
+}
+
+.switcher_dark:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.switcher_dark:focus-visible {
+  outline: 2px solid #4c9ffe;
+  outline-offset: 3px;
+}

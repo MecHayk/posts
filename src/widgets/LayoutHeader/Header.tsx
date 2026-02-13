@@ -3,6 +3,7 @@ import ThemeSwitcher from '../../features/ui/ThemeSwitcher';
 import style from '../../styles/Header.module.css';
 import { ThemeContext } from '../../shared/lib/theme/ThemeContext';
 import Modal from '../../shared/ui/Modal';
+import { Link, NavLink } from 'react-router';
 const Header = () => {
   const { theme } = useContext(ThemeContext);
   const [isOpen, setIsOpen] = useState(false);
@@ -10,14 +11,35 @@ const Header = () => {
     <>
       <header className={style[`header_${theme}`]}>
         <div className={style.header_container}>
-          <div className={style.header_logo}>Posts App</div>
+          <div>
+            <Link className={style.header_logo} to={'/'}>
+              Posts App
+            </Link>
+          </div>
           <nav className={style.header_nav}>
             <button className={style.modal_button} onClick={() => setIsOpen(true)}>
               О проекте
             </button>
-            <a href="#">Главная</a>
-            <a href="#">Профиль</a>
-            <a href="#">Выйти</a>
+            <NavLink
+              className={({ isActive }) => (isActive ? style.active_link : style.link)}
+              to={'/'}>
+              Главная
+            </NavLink>
+            <NavLink
+              className={({ isActive }) => (isActive ? style.active_link : style.link)}
+              to={'/profile'}>
+              Профиль
+            </NavLink>
+            <NavLink
+              className={({ isActive }) => (isActive ? style.active_link : style.link)}
+              to={'/settings'}>
+              Настройки
+            </NavLink>
+            <NavLink
+              className={({ isActive }) => (isActive ? style.active_link : style.link)}
+              to={'/logout'}>
+              Выход
+            </NavLink>
             <ThemeSwitcher />
           </nav>
         </div>

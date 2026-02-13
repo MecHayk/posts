@@ -25,9 +25,11 @@
 .header_logo {
   font-weight: bold;
   font-size: 20px;
+  text-decoration: none;
+  color: unset;
 }
 
-.header_nav a {
+.link {
   margin-left: 16px;
   text-decoration: none;
   color: #555;
@@ -38,7 +40,6 @@
   cursor: pointer;
   background-color: transparent;
   font-size: 15px;
-  border-bottom: 1px solid #ddd;
   color: unset;
 }
 
@@ -50,4 +51,10 @@
 
 .modal_body {
   padding-bottom: 20px;
+}
+
+.active_link {
+  color: rgb(89, 89, 249);
+  text-decoration: underline;
+  margin-left: 16px;
 }

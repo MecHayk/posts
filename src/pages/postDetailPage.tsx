@@ -1,22 +1,18 @@
 import { useParams } from 'react-router';
-import type { IPost } from '../types/data';
 import PostCard from '../entities/post/ui/PostCard';
+import { useGetPostByIdQuery } from '../entities/api/postsApi';
 
-interface IPostsPageProps {
-  items: IPost[];
-}
-
-const PostDetailPage = ({ items }: IPostsPageProps) => {
+const PostDetailPage = () => {
   const { id } = useParams();
-  const post = items.find((item) => item.id === Number(id));
+  const { data: posts } = useGetPostByIdQuery(Number(id));
 
-  if (!post) {
-    return <h1>Пост не найден...</h1>;
+  if (!posts) {
+    return <p>Загрузка поста...</p>;
   }
   return (
     <div>
-      <h2 style={{ margin: '20px', textAlign: 'center' }}>Пост: {post.id}</h2>
-      <PostCard id={post?.id} title={post?.title} body={post?.body} userId={post.userId} />
+      <h2 style={{ margin: '20px', textAlign: 'center' }}>Пост: {posts.id}</h2>
+      <PostCard id={posts?.id} title={posts?.title} body={posts?.body} userId={posts.userId} />
     </div>
   );
 };

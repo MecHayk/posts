@@ -27,6 +27,11 @@ const Header = () => {
             </NavLink>
             <NavLink
               className={({ isActive }) => (isActive ? style.active_link : style.link)}
+              to={'/allUsers'}>
+              Пользователи
+            </NavLink>
+            <NavLink
+              className={({ isActive }) => (isActive ? style.active_link : style.link)}
               to={'/profile'}>
               Профиль
             </NavLink>

@@ -4,14 +4,19 @@ import PostCard from '../../entities/post/ui/PostCard';
 import type { IPost } from '../../types/data';
 import { filterByLength, type FilterType } from '../../features/lib/filterByLength';
 import PostLengthFilter from '../../features/ui/PostLengthFilter';
+import usePosts from '../../features/PostList/model/hooks/usePosts';
 
 interface IPostList {
   items: IPost[];
 }
 
-const PostList: React.FC<IPostList> = (props) => {
+const PostList: React.FC<IPostList> = () => {
+  const { items } = usePosts();
+
   const [filter, setFilter] = useState<FilterType>('all');
-  const filteredPosts = useMemo(() => filterByLength(props.items, filter), [props.items, filter]);
+
+  const filteredPosts = useMemo(() => filterByLength(items, filter), [items, filter]);
+
   return (
     <div className={style.post_list}>
       <PostLengthFilter value={filter} onChange={setFilter} />

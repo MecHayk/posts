@@ -7,10 +7,10 @@ export const filterByLength = (posts: IPost[], filter: FilterType): IPost[] => {
 
   switch (filter) {
     case 'longest': {
-      return posts.sort((a, b) => b.title.length - a.title.length);
+      return [...posts].sort((a, b) => b.title.length - a.title.length);
     }
     case 'shortest': {
-      return posts.sort((a, b) => a.title.length - b.title.length);
+      return [...posts].sort((a, b) => a.title.length - b.title.length);
     }
     default:
       return posts;

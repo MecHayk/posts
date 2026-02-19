@@ -1,31 +1,12 @@
-import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-
-interface IPhotos {
-  albumId: number;
-  id: number;
-  title: string;
-  url: string;
-  thumbnailUrl: string;
-}
+import { useGetPhotosQuery } from '../entities/api/photosApi';
 
 const AlbumsPhotosPage = () => {
-  const [photos, setPhotos] = useState<IPhotos[]>([]);
   const { id } = useParams();
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/photos');
-        const data = await response.json();
-        setPhotos(data);
-      } catch {
-        alert('Ошибка при запросе данных...');
-      }
-    }
-    fetchData();
-  }, []);
 
-  const filteredPhotos = photos.filter((item) => item.albumId === Number(id));
+  const { data: photosData } = useGetPhotosQuery();
+
+  const filteredPhotos = photosData?.filter((item) => item.albumId === Number(id)) || [];
 
   return (
     <div>

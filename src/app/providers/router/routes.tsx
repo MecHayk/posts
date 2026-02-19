@@ -11,6 +11,7 @@ import UserPage from '../../../pages/userPage';
 import Profile from '../../../pages/profile';
 import Settings from '../../../pages/settings';
 import Logout from '../../../pages/logout';
+import UsersPage from '../../../pages/usersPage';
 
 interface AppRoutesProps {
   items: IPost[];
@@ -21,14 +22,15 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ items, isLoading }) => {
   const navigationRoutes = [
     { path: '/', element: <PostsPage items={items} isLoading={isLoading} /> },
     { path: '/users/:id', element: <UserPage /> },
-    { path: '/users/:id/posts', element: <UserPostsPage items={items} /> },
+    { path: '/users/:id/posts', element: <UserPostsPage /> },
     { path: '/users/:id/todos', element: <UserTodosPage /> },
     { path: '/users/:id/albums', element: <UserAlbumsPage /> },
-    { path: '/posts/:id', element: <PostDetailPage items={items} /> },
+    { path: '/posts/:id', element: <PostDetailPage /> },
     { path: '/albums/:id/photos', element: <AlbumsPhotosPage /> },
     { path: '/profile', element: <Profile /> },
     { path: '/settings', element: <Settings /> },
     { path: '/logout', element: <Logout /> },
+    { path: '/allUsers', element: <UsersPage /> },
   ];
   return (
     <Routes>

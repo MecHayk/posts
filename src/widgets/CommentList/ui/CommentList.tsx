@@ -1,31 +1,16 @@
 import type React from 'react';
-import { memo, useEffect, useState } from 'react';
+import { memo } from 'react';
+import { useGetCommentsQuery } from '../../../entities/api/commentsApi';
 
 const CommentList: React.FC<{ postId: number }> = ({ postId }) => {
-  interface IComment {
-    id: number;
-    body: string;
-    email: string;
-  }
+  const { data: commentsData, isLoading } = useGetCommentsQuery({ id: postId });
 
-  const [comments, setComments] = useState<IComment[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-
-  useEffect(() => {
-    fetch(`https://jsonplaceholder.typicode.com/comments?postId=${postId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setComments(data);
-        setLoading(false);
-      });
-  }, [postId]);
-
-  if (loading) return <div>Загрузка комментариев ...</div>;
+  if (isLoading) return <div>Загрузка комментариев ...</div>;
 
   return (
     <div>
       <ul>
-        {comments.map((comment) => (
+        {commentsData?.map((comment) => (
           <li key={comment.id} style={{ marginBottom: '15px' }}>
             <strong>{comment.email}:</strong>
             {comment.body}

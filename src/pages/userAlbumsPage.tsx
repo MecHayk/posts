@@ -1,33 +1,13 @@
-import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-
-interface IAlbum {
-  userId: number;
-  id: number;
-  title: string;
-}
+import { useGetAlbumsQuery } from '../entities/api/albumsApi';
 
 const UserAlbumsPage = () => {
-  const [albums, setAlbums] = useState<IAlbum[]>([]);
-
   const { id } = useParams();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/albums');
-        const data = await response.json();
+  const { data: albumsData } = useGetAlbumsQuery();
 
-        setAlbums(data);
-      } catch {
-        alert('Ошибка при запросе данных...');
-      }
-    }
-    fetchData();
-  }, []);
-
-  const albumItem = albums.filter((item) => item.userId === Number(id));
+  const albumItem = albumsData?.filter((item) => item.userId === Number(id)) || [];
 
   return (
     <div>

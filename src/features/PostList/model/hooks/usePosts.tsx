@@ -1,28 +1,24 @@
-import { useContext, useEffect, useState } from 'react';
-import type { IPost } from '../../../../types/data';
+import { useContext, useEffect } from 'react';
 import { ThemeContext } from '../../../../shared/lib/theme/ThemeContext';
+import { setPosts } from '../../../../entities/model/slice/postsSlice';
+import { useSelector, useDispatch } from 'react-redux';
+import type { RootState } from '../../../../app/providers/store/store';
+import { useGetPostsQuery } from '../../../../entities/api/postsApi';
 
 const usePosts = () => {
-  const [items, setItems] = useState<IPost[]>([]);
-
-  const [isLoading, setIsLoading] = useState(true);
+  const dispatch = useDispatch();
 
   const { theme } = useContext(ThemeContext);
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/posts');
-        const data = await response.json();
+  const items = useSelector((state: RootState) => state.posts.posts);
 
-        setItems(data);
-        setIsLoading(false);
-      } catch {
-        alert('Ошибка при запросе данных...');
-      }
+  const { data: posts, isLoading } = useGetPostsQuery();
+
+  useEffect(() => {
+    if (posts) {
+      dispatch(setPosts(posts));
     }
-    fetchData();
-  }, [items]);
+  }, [posts, dispatch]);
 
   return {
     items,

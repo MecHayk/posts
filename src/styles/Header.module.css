@@ -1,6 +1,16 @@
-.header {
+.header_light {
   background-color: #ffffff;
   border-bottom: 1px solid #ddd;
+}
+
+.header_dark {
+  background-color: #333;
+  border-bottom: 1px solid #ddd;
+  color: #ddd;
+}
+
+.header_dark nav a {
+  color: #ddd;
 }
 
 .header_container {
@@ -15,10 +25,36 @@
 .header_logo {
   font-weight: bold;
   font-size: 20px;
+  text-decoration: none;
+  color: unset;
 }
 
-.header_nav a {
+.link {
   margin-left: 16px;
   text-decoration: none;
   color: #555;
+}
+
+.modal_button {
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  font-size: 15px;
+  color: unset;
+}
+
+.modal_header {
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.modal_body {
+  padding-bottom: 20px;
+}
+
+.active_link {
+  color: rgb(89, 89, 249);
+  text-decoration: underline;
+  margin-left: 16px;
 }

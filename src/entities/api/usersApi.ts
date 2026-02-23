@@ -1,4 +1,4 @@
-import type { IUser } from '../../types/data';
+import type { IUser } from '../model/types';
 import { baseApi } from './baseApi';
 
 const usersApi = baseApi.injectEndpoints({

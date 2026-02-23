@@ -1,3 +1,30 @@
+export interface IAlbum {
+  userId: number;
+  id: number;
+  title: string;
+}
+
+export interface IComment {
+  id: number;
+  body: string;
+  email: string;
+}
+
+export interface IPhotos {
+  albumId: number;
+  id: number;
+  title: string;
+  url: string;
+  thumbnailUrl: string;
+}
+
+export interface ITodos {
+  userId: number;
+  id: number;
+  title: string;
+  completed: boolean;
+}
+
 export interface IPost {
   id: number;
   title: string;

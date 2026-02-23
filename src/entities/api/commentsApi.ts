@@ -1,10 +1,5 @@
 import { baseApi } from './baseApi';
-
-interface IComment {
-  id: number;
-  body: string;
-  email: string;
-}
+import type { IComment } from '../model/types';
 
 export const commentsApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

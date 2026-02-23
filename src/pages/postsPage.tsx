@@ -1,5 +1,5 @@
 import { PostsWithLoading } from '../shared/layouts/MainLayout';
-import type { IPost } from '../types/data';
+import type { IPost } from '../entities/model/types';
 
 interface IPostsPageProps {
   items: IPost[];

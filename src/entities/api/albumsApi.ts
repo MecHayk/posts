@@ -1,10 +1,5 @@
 import { baseApi } from './baseApi';
-
-interface IAlbum {
-  userId: number;
-  id: number;
-  title: string;
-}
+import type { IAlbum } from '../model/types';
 
 export const albumsApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

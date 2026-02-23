@@ -5,7 +5,7 @@ import UserTodosPage from '../../../pages/userTodosPage';
 import UserAlbumsPage from '../../../pages/userAlbumsPage';
 import PostDetailPage from '../../../pages/postDetailPage';
 import AlbumsPhotosPage from '../../../pages/albumsPhotosPage';
-import type { IPost } from '../../../types/data';
+import type { IPost } from '../../../entities/model/types';
 import type React from 'react';
 import UserPage from '../../../pages/userPage';
 import Profile from '../../../pages/profile';

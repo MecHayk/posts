@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { IPost } from '../../../types/data';
+import type { IPost } from '../types';
 
 const initialState = {
   posts: [] as IPost[],

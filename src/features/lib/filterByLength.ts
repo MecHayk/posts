@@ -1,4 +1,4 @@
-import type { IPost } from '../../types/data';
+import type { IPost } from '../../entities/model/types';
 
 export type FilterType = 'all' | 'longest' | 'shortest';
 

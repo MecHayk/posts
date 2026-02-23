@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { IUser } from '../../../types/data';
+import type { IUser } from '../types';
 
 const initialState = {
   users: [] as IUser[],

@@ -1,11 +1,5 @@
 import { baseApi } from './baseApi';
-
-interface ITodos {
-  userId: number;
-  id: number;
-  title: string;
-  completed: boolean;
-}
+import type { ITodos } from '../model/types';
 
 export const todoApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

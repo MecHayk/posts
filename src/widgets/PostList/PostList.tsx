@@ -1,7 +1,7 @@
 import style from '../../styles/PostList.module.css';
 import React, { memo, useMemo, useState } from 'react';
 import PostCard from '../../entities/post/ui/PostCard';
-import type { IPost } from '../../types/data';
+import type { IPost } from '../../entities/model/types';
 import { filterByLength, type FilterType } from '../../features/lib/filterByLength';
 import PostLengthFilter from '../../features/ui/PostLengthFilter';
 import usePosts from '../../features/PostList/model/hooks/usePosts';

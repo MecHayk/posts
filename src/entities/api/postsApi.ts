@@ -1,4 +1,4 @@
-import type { IPost } from '../../types/data';
+import type { IPost } from '../model/types';
 import { baseApi } from './baseApi';
 
 const postsApi = baseApi.injectEndpoints({

@@ -1,12 +1,5 @@
 import { baseApi } from './baseApi';
-
-interface IPhotos {
-  albumId: number;
-  id: number;
-  title: string;
-  url: string;
-  thumbnailUrl: string;
-}
+import type { IPhotos } from '../model/types';
 
 export const photosApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

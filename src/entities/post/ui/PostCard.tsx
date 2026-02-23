@@ -1,6 +1,6 @@
 import style from '../../../styles/PostCard.module.css';
 import type React from 'react';
-import type { IPost } from '../../../types/data';
+import type { IPost } from '../../model/types';
 import { useContext, useState } from 'react';
 import { ThemeContext } from '../../../shared/lib/theme/ThemeContext';
 import CommentList from '../../../widgets/CommentList/ui/CommentList';

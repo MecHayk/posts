@@ -1,0 +1,8 @@
+.container select {
+  width: 200px;
+  height: 25px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
